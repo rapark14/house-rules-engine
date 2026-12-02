@@ -1,0 +1,44 @@
+/* House Rules Engine. 0.5.0 shared design system: the two windows and the Bardic Inspiration dialog are on the kit
+   (styles/ui-kit.css) and follow the player's look (the --ui-* tokens); the chat cards keep Foundry's chat look. */
+.hre .window-content { padding: 0; }
+.hre-wrap { padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; height: 100%; overflow-y: auto; }
+.hre-lead { margin: 0; }
+.hre-presets { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.hre-presets > span:first-child { font-weight: 600; color: var(--ui-muted, #a99b82); margin-right: 4px; }
+.hre-spacer { flex: 1; }
+.hre-list { display: flex; flex-direction: column; gap: 8px; }
+.cui .cui-card.hre-rule { flex-direction: row; gap: 12px; }
+.cui .cui-card.hre-rule.on { border-color: color-mix(in srgb, var(--cui-good) 70%, transparent); background: color-mix(in srgb, var(--cui-good) 7%, var(--cui-card)); }
+.hre-rule.planned { opacity: 0.6; }
+.hre-body { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.hre-body p { margin: 0; }
+.hre-head { display: flex; align-items: center; gap: 8px; }
+.hre-path { font-size: 0.85em; }
+.cui .cui-field.hre-param { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px; }
+.hre-param input[type=number], .hre-param input[type=text] { width: 80px; }
+.hre-param em { flex-basis: 100%; }
+.hre-switch { position: relative; width: 38px; height: 20px; flex: none; margin-top: 2px; }
+.hre-switch input { opacity: 0; width: 0; height: 0; }
+.hre-switch span { position: absolute; inset: 0; border-radius: 10px; background: var(--ui-border, rgba(127,127,127,0.4)); cursor: pointer; transition: background 0.15s; }
+.hre-switch span::before { content: ""; position: absolute; width: 16px; height: 16px; left: 2px; top: 2px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,0.35); transition: transform 0.15s; }
+.hre-switch input:checked + span { background: var(--ui-good, #4caf50); }
+.hre-switch input:checked + span::before { transform: translateX(18px); }
+.hre-switch input:disabled + span { cursor: not-allowed; }
+.hre-party-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 10px; }
+.hre-party-list p { margin: 2px 0; }
+.hre-chip { margin-right: 4px; }
+.hre-gm-note { font-size: 0.85em; }
+.hre-sidebar { width: 100%; margin-bottom: 6px; }
+.hre-card h4 { margin: 0 0 4px; }
+.hre-card ul { margin: 4px 0; padding-left: 18px; }
+.hre-undo { width: 100%; margin-top: 4px; }
+.hre-undone { opacity: 0.7; font-style: italic; margin: 4px 0 0; }
+.hre-rest-controls { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
+.hre-rest-controls label { display: flex; align-items: center; gap: 6px; }
+.hre-rest-buttons { display: flex; gap: 4px; }
+.hre-rest-buttons button { flex: 1; font-size: 0.85em; line-height: 1.8; }
+.hre-status { margin: 4px 0 0; font-style: italic; opacity: 0.85; }
+
+/* Bardic Inspiration button on roll cards */
+.hre-inspire { margin-top: 4px; width: 100%; font-size: 12px; line-height: 24px; }
+.hre-mastery-btn { margin-top: 4px; width: 100%; font-size: 12px; line-height: 24px; }
