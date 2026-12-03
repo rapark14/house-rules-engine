@@ -39,7 +39,10 @@ async function expire() {
   if ( !effects.length ) return;
   const saved = effects.map(e => ({ parent: e.parent.uuid, data: e.toObject() }));
   const lines = effects.map(e => `<li>${foundry.utils.escapeHTML(e.parent?.name ?? "")}: ${foundry.utils.escapeHTML(e.name)}</li>`).join("");
-  for ( const e of effects ) await e.delete();
+  // One delete per actor or item, not one per effect.
+  const byParent = new Map();
+  for ( const e of effects ) (byParent.get(e.parent) ?? byParent.set(e.parent, []).get(e.parent)).push(e.id);
+  for ( const [parent, ids] of byParent ) await parent.deleteEmbeddedDocuments("ActiveEffect", ids);
   await changeCard({ title: "Dawn", kind: "restoreDawnEffects", data: saved, public: true,
     body: `<p>The sun rises. These effects end at dawn:</p><ul>${lines}</ul>` });
 }
@@ -80,9 +83,11 @@ export function registerDawn() {
   });
 
   registerUndo("restoreDawnEffects", async saved => {
-    for ( const { parent, data } of saved ) {
+    const byParent = new Map();
+    for ( const { parent, data } of saved ) (byParent.get(parent) ?? byParent.set(parent, []).get(parent)).push(data);
+    for ( const [parent, list] of byParent ) {
       const p = await fromUuid(parent);
-      if ( p ) await p.createEmbeddedDocuments("ActiveEffect", [data], { keepId: true });
+      if ( p ) await p.createEmbeddedDocuments("ActiveEffect", list, { keepId: true });
     }
   });
 }

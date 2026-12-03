@@ -2,7 +2,7 @@
   "id": "house-rules-engine",
   "title": "House Rules Engine",
   "description": "Table house rules as switches: brutal crits, lingering death saves, effects that last until dawn, and more. One settings window with presets, a player-facing rules page, and an Undo on every automated change. Uses Midi-QOL's own options where Midi already does a rule, and dnd5e's hooks otherwise.",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "authors": [{ "name": "Ryan Parker" }],
   "compatibility": { "minimum": "14", "verified": "14" },
   "relationships": {
